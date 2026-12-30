@@ -42,13 +42,13 @@ if (Test-Path $installDir) {
     Write-Host "  OK - Folder '$installDir' dihapus." -ForegroundColor Green
 }
 
-# Hapus shortcut Desktop
-$desktopPath  = [Environment]::GetFolderPath("CommonDesktopDirectory")
-$shortcutPath = Join-Path $desktopPath "Ancaman Antivirus.lnk"
-if (Test-Path $shortcutPath) {
-    Remove-Item $shortcutPath -Force
-    Write-Host "  OK - Shortcut desktop dihapus." -ForegroundColor Green
-}
+# Hapus shortcut Desktop & autostart tray
+$userDesktop   = [Environment]::GetFolderPath("Desktop")
+$commonDesktop = [Environment]::GetFolderPath("CommonDesktopDirectory")
+Remove-Item "$userDesktop\Ancaman*.lnk" -Force -ErrorAction SilentlyContinue
+Remove-Item "$commonDesktop\Ancaman*.lnk" -Force -ErrorAction SilentlyContinue
+Remove-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "AncamanAntivirus" -ErrorAction SilentlyContinue
+Write-Host "  OK - Shortcut desktop & autostart dihapus." -ForegroundColor Green
 
 Write-Host ""
 Write-Host "  =========================================" -ForegroundColor Cyan

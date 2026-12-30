@@ -1,7 +1,7 @@
-﻿ANTIVIRUS ANCAMAN â€” Paket Instalasi
+﻿ANTIVIRUS ANCAMAN — Paket Instalasi
 ========================================
-Versi  : 0.1.0
-Build  : 2026-11-06 13:38
+Versi  : 0.2.0 (Enterprise PQC Edition)
+Build  : 2026-12-30 16:40
 Platform: Windows 10/11 (x64)
 
 === CARA INSTALL ===

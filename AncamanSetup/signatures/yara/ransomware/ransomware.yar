@@ -130,9 +130,14 @@ rule ANCAMAN_Ransomware_Ryuk {
         $r2     = ".ryk"               ascii nocase
         $r3     = "No system is safe"  ascii nocase
         $r4     = "Ryuk Ransomware"    ascii nocase
+        $r5     = "HERMES"             ascii
 
     condition:
-        uint16(0) == 0x5A4D and any of them
+        uint16(0) == 0x5A4D and (
+            $r1 or
+            $r4 or
+            ($r2 and ($r3 or $r5))
+        )
 }
 
 rule ANCAMAN_Ransomware_Conti {
@@ -143,11 +148,11 @@ rule ANCAMAN_Ransomware_Conti {
         category    = "ransomware"
 
     strings:
-        $c1     = "CONTI"              ascii nocase
-        $c2     = ".CONTI"             ascii nocase
+        $c1     = "CONTI Locker"       ascii nocase
+        $c2     = ".CONTI"             ascii
         $c3     = "conti_readme"       ascii nocase
         $c4     = "HOW_TO_CONTACT_US"  ascii nocase wide
 
     condition:
-        2 of them
+        uint16(0) == 0x5A4D and ($c1 or $c3 or ($c2 and $c4))
 }

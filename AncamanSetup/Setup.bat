@@ -1,5 +1,5 @@
 @echo off
-:: Antivirus Ancaman â€” 1-Click Installer
+:: Antivirus Ancaman — 1-Click Installer
 title Ancaman Antivirus Installer
 cd /d "%~dp0"
 

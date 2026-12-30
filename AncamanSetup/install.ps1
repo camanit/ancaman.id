@@ -92,6 +92,11 @@ if (Test-Path $cliExe) {
     Copy-Item -Path $cliExe -Destination "$installDir\ancaman.exe" -Force
 }
 
+$agentExe = Join-Path $scriptDir "ancaman-agent.exe"
+if (Test-Path $agentExe) {
+    Copy-Item -Path $agentExe -Destination "$installDir\ancaman-agent.exe" -Force
+}
+
 $icoFile = Join-Path $scriptDir "ancaman.ico"
 if (Test-Path $icoFile) {
     Copy-Item -Path $icoFile -Destination "$installDir\ancaman.ico" -Force
@@ -225,6 +230,30 @@ foreach ($tgt in $ctxTargets) {
 
 Write-Host "  OK - Menu 'Scan with Ancaman Antivirus' aktif dengan Icon Garuda!" -ForegroundColor Green
 
+# ── 8. Daftarkan & Jalankan Windows Service AncamanAgent (Proteksi Otomatis Saat Boot) ──
+Write-Host ""
+Write-Host "[8/8] Mengaktifkan proteksi latar belakang otomatis (AncamanAgent)..." -ForegroundColor Green
+$installedAgent = Join-Path $installDir "ancaman-agent.exe"
+if (Test-Path $installedAgent) {
+    try {
+        $binPathArg = "`"$installedAgent`" service"
+        New-Service -Name $serviceName -BinaryPathName $binPathArg -StartupType Automatic -DisplayName "Ancaman Antivirus Agent" -ErrorAction Stop | Out-Null
+        Start-Service -Name $serviceName -ErrorAction SilentlyContinue
+        Write-Host "  OK - Windows Service '$serviceName' aktif & berjalan otomatis saat perangkat dinyalakan." -ForegroundColor Green
+    } catch {
+        Write-Host "  INFO - Gagal mendaftarkan Windows Service: $_" -ForegroundColor Yellow
+    }
+} else {
+    Write-Host "  INFO - ancaman-agent.exe tidak ditemukan di paket setup, melewati pendaftaran service." -ForegroundColor Yellow
+}
+
+# Daftarkan autostart UI di System Tray saat user login
+try {
+    $runKeyPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run"
+    Set-ItemProperty -Path $runKeyPath -Name "AncamanAntivirus" -Value "`"$installDir\ancaman-gui.exe`" --autostart" -ErrorAction SilentlyContinue
+    Write-Host "  OK - Autostart tray app terdaftar saat login." -ForegroundColor Green
+} catch {}
+
 # ── Selesai ───────────────────────────────────────────────
 Write-Host ""
 Write-Host "  =========================================" -ForegroundColor Cyan
@@ -232,8 +261,8 @@ Write-Host "   INSTALASI SELESAI!                      " -ForegroundColor Green
 Write-Host "  =========================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "  CARA PAKAI:" -ForegroundColor White
-Write-Host "  -> Double-click shortcut 'Ancaman Antivirus' di Desktop" -ForegroundColor Yellow
-Write-Host "  -> TIDAK perlu install Windows Service secara manual" -ForegroundColor Yellow
+Write-Host "  -> Proteksi agent berjalan otomatis di balik layar saat Windows menyala" -ForegroundColor Yellow
+Write-Host "  -> Double-click shortcut 'Ancaman Antivirus' di Desktop untuk membuka Dashboard" -ForegroundColor Yellow
 Write-Host "  -> Server backend berjalan otomatis di background" -ForegroundColor Yellow
 Write-Host ""
 Write-Host "  CATATAN VMWARE:" -ForegroundColor White
