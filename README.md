@@ -58,4 +58,4 @@ AncamanSetup/
 * **Layanan Pelanggan & Lisensi Pro/Enterprise:** WhatsApp `+62 812-6000-6666`
 
 ---
-© 2026 PT Antivirus Ancaman Indonesia. Seluruh hak cipta dilindungi undang-undang.
+© 2026 Antivirus Ancaman Indonesia. Seluruh hak cipta dilindungi undang-undang.
