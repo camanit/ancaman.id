@@ -40,10 +40,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 2.5rem;
       padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--border-color);
     }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
     .logo {
       font-weight: 800;
       font-size: 1.3rem;
@@ -52,55 +55,29 @@
       -webkit-text-fill-color: transparent;
       text-decoration: none;
     }
-    .btn-back {
+    .btn-back, .lang-btn {
       background: rgba(255,255,255,0.06);
       border: 1px solid var(--border-color);
       color: var(--primary-cyan);
-      padding: 0.5rem 1.25rem;
+      padding: 0.5rem 1.15rem;
       border-radius: 9999px;
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 600;
       transition: all 0.2s;
+      cursor: pointer;
     }
-    .btn-back:hover {
+    .btn-back:hover, .lang-btn:hover {
       background: var(--primary-cyan);
       color: #0a0f1d;
     }
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin-bottom: 0.5rem;
-      color: #fff;
-    }
-    .updated {
-      color: var(--primary-emerald);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 2.5rem;
-    }
-    h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #fff;
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    p {
-      color: #cbd5e1;
-      margin-bottom: 1.25rem;
-      font-size: 1rem;
-    }
-    ul {
-      margin-left: 1.5rem;
-      margin-bottom: 1.5rem;
-      color: #cbd5e1;
-    }
+    h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff; }
+    .updated { color: var(--primary-cyan); font-size: 0.9rem; font-weight: 600; margin-bottom: 2.5rem; }
+    h2 { font-size: 1.25rem; font-weight: 700; color: #fff; margin-top: 2rem; margin-bottom: 0.75rem; }
+    p { color: #cbd5e1; margin-bottom: 1.25rem; font-size: 1rem; }
+    ul { margin-left: 1.5rem; margin-bottom: 1.5rem; color: #cbd5e1; }
     li { margin-bottom: 0.5rem; }
-    .badge-pdp {
+    .badge-privacy {
       display: inline-block;
       background: rgba(6, 182, 212, 0.1);
       border: 1px solid rgba(6, 182, 212, 0.3);
@@ -113,16 +90,12 @@
     }
     .highlight-box {
       background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin: 1.5rem 0;
+      border-left: 4px solid var(--primary-emerald);
+      padding: 1.25rem 1.5rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
     }
-    .highlight-box h3 {
-      color: var(--primary-emerald);
-      font-size: 1.05rem;
-      margin-bottom: 0.5rem;
-    }
+    .highlight-box h3 { color: var(--primary-emerald); font-size: 1rem; margin-bottom: 0.4rem; }
     footer {
       margin-top: 3rem;
       padding-top: 1.5rem;
@@ -136,55 +109,108 @@
 <body>
   <div class="container">
     <div class="header-nav">
-      <a href="landing_page.html" class="logo">🛡️ ANCAMAN CYBER DEFENSE</a>
-      <a href="landing_page.html" class="btn-back">← Kembali ke Beranda</a>
+      <a href="index.html" class="logo">🛡️ ANCAMAN CYBER DEFENSE</a>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">EN / ID</button>
+        <a href="index.html" class="btn-back" data-i18n="btn_back">← Kembali ke Beranda</a>
+      </div>
     </div>
 
-    <div class="badge-pdp">🔒 PATUH UU PDP NO. 27 TAHUN 2022 • ZERO DATA LOGGING</div>
-    <h1>Kebijakan Privasi</h1>
-    <div class="updated">Tanggal Berlaku: September 2026 | Komitmen Perlindungan Privasi Kedaulatan</div>
+    <div class="badge-privacy" data-i18n="badge">🔒 KEPATUHAN UU PDP NO. 27/2022 &amp; ISO/IEC 27001</div>
+    <h1 data-i18n="title">Kebijakan Privasi Pengguna</h1>
+    <div class="updated" data-i18n="updated">Terakhir Diperbarui: Desember 2026 | Zero-Knowledge Sovereign Protection</div>
 
     <div class="highlight-box">
-      <h3>🛡️ Prinsip Privasi Utama: Zero-Knowledge & Pemrosesan Mandiri</h3>
-      <p style="margin-bottom: 0;">Antivirus Ancaman tidak pernah menjual, melacak, atau mengunggah dokumen pribadi Anda ke cloud publik manapun. Seluruh berkas diperiksa secara lokal di perangkat Anda.</p>
+      <h3 data-i18n="hl_title">🛡️ Prinsip Privasi Utama: Zero-Knowledge &amp; Pemrosesan Mandiri</h3>
+      <p style="margin-bottom: 0;" data-i18n="hl_desc">Antivirus Ancaman tidak pernah menjual, melacak, atau mengunggah dokumen pribadi Anda ke cloud publik manapun. Seluruh berkas diperiksa secara lokal di perangkat Anda.</p>
     </div>
 
-    <h2>1. Pengantar</h2>
-    <p>Kami di Antivirus Ancaman Indonesia berkomitmen penuh untuk melindungi kedaulatan data dan privasi setiap pengguna. Kebijakan ini menjelaskan transparansi menyeluruh mengenai data apa yang diproses dan apa yang <strong>sama sekali tidak pernah disentuh</strong> oleh sistem kami.</p>
+    <h2 data-i18n="h1">1. Pengantar</h2>
+    <p data-i18n="p1">Kami di Antivirus Ancaman Indonesia berkomitmen penuh untuk melindungi kedaulatan data dan privasi setiap pengguna. Kebijakan ini menjelaskan transparansi menyeluruh mengenai data apa yang diproses dan apa yang <strong>sama sekali tidak pernah disentuh</strong> oleh sistem kami.</p>
 
-    <h2>2. Data yang Diproses untuk Keperluan Proteksi</h2>
-    <p>Untuk menjalankan fungsi antivirus dan lisensi offline, sistem hanya memproses:</p>
+    <h2 data-i18n="h2">2. Data yang Diproses untuk Keperluan Proteksi</h2>
+    <p data-i18n="p2">Untuk menjalankan fungsi antivirus dan lisensi offline, sistem hanya memproses:</p>
     <ul>
-      <li><strong>Hardware Machine ID (HWID):</strong> Nilai hash satu arah (SHA-256) yang dibuat dari nama komputer dan serial disk lokal. Nilai hash ini tidak dapat didekripsi balik menjadi data pribadi.</li>
-      <li><strong>Telemetri Deteksi Ancaman:</strong> Ketika virus/malware terdeteksi, sistem hanya mencatat lokasi berkas lokal, hash SHA-256 berkas berbahaya, dan nama varian virus untuk dimasukkan ke database Penjara Karantina lokal.</li>
+      <li data-i18n="l2a"><strong>Hardware Machine ID (HWID):</strong> Nilai hash satu arah (SHA-256) yang dibuat dari nama komputer dan serial disk lokal. Nilai hash ini tidak dapat didekripsi balik menjadi data pribadi.</li>
+      <li data-i18n="l2b"><strong>Telemetri Deteksi Ancaman:</strong> Ketika virus/malware terdeteksi, sistem hanya mencatat lokasi berkas lokal, hash SHA-256 berkas berbahaya, dan nama varian virus untuk dimasukkan ke database Penjara Karantina lokal.</li>
     </ul>
 
-    <h2>3. Data yang TIDAK PERNAH Disentuh atau Diunggah</h2>
-    <p>Antivirus Ancaman secara tegas <strong>TIDAK PERNAH</strong> membaca, menyimpan, ataupun menyebarkan:</p>
+    <h2 data-i18n="h3">3. Data yang TIDAK PERNAH Disentuh atau Diunggah</h2>
+    <p data-i18n="p3">Antivirus Ancaman secara tegas <strong>TIDAK PERNAH</strong> membaca, menyimpan, ataupun menyebarkan:</p>
     <ul>
-      <li>❌ Berkas dokumen pribadi (Word, Excel, PDF, Foto, Video, Catatan Pribadi).</li>
-      <li>❌ Riwayat penjelajahan situs web (browsing history, cookies, session credentials).</li>
-      <li>❌ Rekaman ketikan keyboard (keystroke logging) atau rekaman tangkapan layar.</li>
-      <li>❌ Kata sandi, kunci enkripsi, atau data finansial/perbankan pengguna.</li>
+      <li data-i18n="l3a">❌ Berkas dokumen pribadi (Word, Excel, PDF, Foto, Video, Catatan Pribadi).</li>
+      <li data-i18n="l3b">❌ Riwayat penjelajahan situs web (browsing history, cookies, session credentials).</li>
+      <li data-i18n="l3c">❌ Rekaman ketikan keyboard (keystroke logging) atau rekaman tangkapan layar.</li>
+      <li data-i18n="l3d">❌ Kata sandi, kunci enkripsi, atau data finansial/perbankan pengguna.</li>
     </ul>
 
-    <h2>4. Enkripsi Penjara Karantina (AES-256-GCM)</h2>
-    <p>Setiap malware atau berkas berbahaya yang diisolasi ke dalam Penjara Virus (Quarantine Vault) dienkripsi menggunakan standar keamanan militer AES-256-GCM. Kunci enkripsi berada 100% di komputer pengguna sehingga berkas tersebut tidak dapat aktif kembali maupun diakses oleh pihak luar.</p>
+    <h2 data-i18n="h4">4. Enkripsi Penjara Karantina (AES-256-GCM)</h2>
+    <p data-i18n="p4">Setiap malware atau berkas berbahaya yang diisolasi ke dalam Penjara Virus (Quarantine Vault) dienkripsi menggunakan standar keamanan militer AES-256-GCM. Kunci enkripsi berada 100% di komputer pengguna sehingga berkas tersebut tidak dapat aktif kembali maupun diakses oleh pihak luar.</p>
 
-    <h2>5. Kepatuhan Hukum Nasional & Internasional</h2>
-    <p>Kebijakan privasi ini disusun dan mematuhi secara ketat:</p>
+    <h2 data-i18n="h5">5. Kepatuhan Hukum Nasional &amp; Internasional</h2>
+    <p data-i18n="p5">Kebijakan privasi ini disusun dan mematuhi secara ketat:</p>
     <ul>
-      <li><strong>Undang-Undang Republik Indonesia No. 27 Tahun 2022</strong> tentang Perlindungan Data Pribadi (UU PDP).</li>
-      <li><strong>Standar Kerangka Kerja Keamanan Siber Badan Siber dan Sandi Negara (BSSN CSF)</strong>.</li>
-      <li><strong>ISO/IEC 27001:2022</strong> Information Security Management Systems.</li>
+      <li data-i18n="l5a"><strong>Undang-Undang Republik Indonesia No. 27 Tahun 2022</strong> tentang Perlindungan Data Pribadi (UU PDP).</li>
+      <li data-i18n="l5b"><strong>Standar Kerangka Kerja Keamanan Siber Badan Siber dan Sandi Negara (BSSN CSF)</strong>.</li>
+      <li data-i18n="l5c"><strong>ISO/IEC 27001:2022</strong> Information Security Management Systems.</li>
     </ul>
 
-    <h2>6. Kontak Pengaduan Privasi</h2>
-    <p>Untuk pertanyaan, masukan, atau klarifikasi mengenai kebijakan privasi ini, silakan hubungi tim kepatuhan kami di: <strong>privacy@ancaman.id</strong>.</p>
+    <h2 data-i18n="h6">6. Kontak Pengaduan Privasi</h2>
+    <p data-i18n="p6">Untuk pertanyaan, masukan, atau klarifikasi mengenai kebijakan privasi ini, silakan hubungi tim kepatuhan kami di: <strong>privacy@ancaman.id</strong>.</p>
 
-    <footer>
+    <footer data-i18n="footer">
       © 2026 Antivirus Ancaman Indonesia • Menjaga Kedaulatan Digital Indonesia.
     </footer>
   </div>
+
+  <script>
+    const en = {
+      btn_back: "← Back to Home",
+      badge: "🔒 INDONESIAN PDP LAW NO. 27/2022 & ISO/IEC 27001 COMPLIANT",
+      title: "User Privacy Policy",
+      updated: "Last Updated: December 2026 | Zero-Knowledge Sovereign Protection",
+      hl_title: "🛡️ Core Privacy Principle: Zero-Knowledge & Local Processing",
+      hl_desc: "Ancaman Antivirus never sells, tracks, or uploads your personal documents to any public cloud. All files are inspected locally on your device.",
+      h1: "1. Introduction",
+      p1: "At Antivirus Ancaman Indonesia, we are fully committed to protecting every user's data sovereignty and privacy. This policy transparently explains what data is processed and what is <strong>never touched</strong> by our system.",
+      h2: "2. Data Processed for Protection",
+      p2: "To deliver antivirus protection and offline licensing, the system processes only:",
+      l2a: "<strong>Hardware Machine ID (HWID):</strong> A one-way SHA-256 hash derived from local machine name and disk serial. This hash cannot be reversed into personal data.",
+      l2b: "<strong>Threat Detection Telemetry:</strong> When malware is detected, the system records only the local file path, malicious file SHA-256 hash, and threat name for the local Quarantine Vault.",
+      h3: "3. Data NEVER Accessed or Uploaded",
+      p3: "Ancaman Antivirus strictly <strong>NEVER</strong> reads, stores, or transmits:",
+      l3a: "❌ Personal documents (Word, Excel, PDF, Photos, Videos, Personal Notes).",
+      l3b: "❌ Web browsing history, cookies, or session credentials.",
+      l3c: "❌ Keystroke logs or screen captures.",
+      l3d: "❌ Passwords, encryption keys, or user financial/banking data.",
+      h4: "4. Quarantine Vault Encryption (AES-256-GCM)",
+      p4: "Every malicious file isolated into the Quarantine Vault is encrypted using AES-256-GCM. The encryption key stays 100% on the user's computer so quarantined files cannot re-execute or be accessed externally.",
+      h5: "5. National & International Legal Compliance",
+      p5: "This privacy policy is aligned with:",
+      l5a: "<strong>Republic of Indonesia Law No. 27 of 2022</strong> on Personal Data Protection (UU PDP).",
+      l5b: "<strong>National Cyber and Crypto Agency Cybersecurity Framework (BSSN CSF)</strong>.",
+      l5c: "<strong>ISO/IEC 27001:2022</strong> Information Security Management Systems.",
+      h6: "6. Privacy Contact",
+      p6: "For questions, feedback, or clarification regarding this privacy policy, please contact our compliance team at: <strong>privacy@ancaman.id</strong>.",
+      footer: "© 2026 Antivirus Ancaman Indonesia • Protecting Indonesia's Digital Sovereignty."
+    };
+    const idCache = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { idCache[el.dataset.i18n] = el.innerHTML; });
+    function applyLang(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem('ancaman_lang', lang);
+      document.title = lang === 'en' ? 'Privacy Policy — Ancaman Antivirus' : 'Kebijakan Privasi — Antivirus Ancaman';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        el.innerHTML = lang === 'en' ? (en[k] || idCache[k]) : idCache[k];
+      });
+    }
+    let currentLang = localStorage.getItem('ancaman_lang') || 'id';
+    if (currentLang === 'en') applyLang('en');
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      applyLang(currentLang);
+    });
+  </script>
 </body>
 </html>

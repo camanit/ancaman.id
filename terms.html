@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Syarat & Ketentuan — Antivirus Ancaman</title>
+  <title>Syarat &amp; Ketentuan — Antivirus Ancaman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -40,10 +40,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 2.5rem;
       padding-bottom: 1.5rem;
       border-bottom: 1px solid var(--border-color);
     }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
     .logo {
       font-weight: 800;
       font-size: 1.3rem;
@@ -52,53 +55,27 @@
       -webkit-text-fill-color: transparent;
       text-decoration: none;
     }
-    .btn-back {
+    .btn-back, .lang-btn {
       background: rgba(255,255,255,0.06);
       border: 1px solid var(--border-color);
       color: var(--primary-cyan);
-      padding: 0.5rem 1.25rem;
+      padding: 0.5rem 1.15rem;
       border-radius: 9999px;
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 600;
       transition: all 0.2s;
+      cursor: pointer;
     }
-    .btn-back:hover {
+    .btn-back:hover, .lang-btn:hover {
       background: var(--primary-cyan);
       color: #0a0f1d;
     }
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin-bottom: 0.5rem;
-      color: #fff;
-    }
-    .updated {
-      color: var(--primary-cyan);
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 2.5rem;
-    }
-    h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #fff;
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    p {
-      color: #cbd5e1;
-      margin-bottom: 1.25rem;
-      font-size: 1rem;
-    }
-    ul {
-      margin-left: 1.5rem;
-      margin-bottom: 1.5rem;
-      color: #cbd5e1;
-    }
+    h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; color: #fff; }
+    .updated { color: var(--primary-cyan); font-size: 0.9rem; font-weight: 600; margin-bottom: 2.5rem; }
+    h2 { font-size: 1.25rem; font-weight: 700; color: #fff; margin-top: 2rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    p { color: #cbd5e1; margin-bottom: 1.25rem; font-size: 1rem; }
+    ul { margin-left: 1.5rem; margin-bottom: 1.5rem; color: #cbd5e1; }
     li { margin-bottom: 0.5rem; }
     .badge-sovereign {
       display: inline-block;
@@ -124,52 +101,104 @@
 <body>
   <div class="container">
     <div class="header-nav">
-      <a href="landing_page.html" class="logo">🛡️ ANCAMAN CYBER DEFENSE</a>
-      <a href="landing_page.html" class="btn-back">← Kembali ke Beranda</a>
+      <a href="index.html" class="logo">🛡️ ANCAMAN CYBER DEFENSE</a>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">EN / ID</button>
+        <a href="index.html" class="btn-back" data-i18n="btn_back">← Kembali ke Beranda</a>
+      </div>
     </div>
 
-    <div class="badge-sovereign">🇮🇩 KEDAULATAN SIBER INDONESIA • STANDAR BSSN CSF</div>
-    <h1>Syarat & Ketentuan Penggunaan</h1>
-    <div class="updated">Terakhir Diperbarui: September 2026 | Berlaku untuk Edisi Community, Pro, & Enterprise</div>
+    <div class="badge-sovereign" data-i18n="badge">🇮🇩 KEDAULATAN SIBER INDONESIA • STANDAR BSSN CSF</div>
+    <h1 data-i18n="title">Syarat &amp; Ketentuan Penggunaan</h1>
+    <div class="updated" data-i18n="updated">Terakhir Diperbarui: Desember 2026 | Berlaku untuk Edisi Community, Pro, &amp; Enterprise</div>
 
-    <h2>1. Penerimaan Ketentuan</h2>
-    <p>Dengan mengunduh, memasang, atau menggunakan perangkat lunak Antivirus Ancaman ("Aplikasi"), Anda menyetujui untuk terikat secara hukum dengan seluruh Syarat dan Ketentuan ini. Jika Anda tidak menyetujui salah satu klausul, harap untuk tidak memasang atau menggunakan perangkat lunak ini.</p>
+    <h2 data-i18n="h1">1. Penerimaan Ketentuan</h2>
+    <p data-i18n="p1">Dengan mengunduh, memasang, atau menggunakan perangkat lunak Antivirus Ancaman ("Aplikasi"), Anda menyetujui untuk terikat secara hukum dengan seluruh Syarat dan Ketentuan ini. Jika Anda tidak menyetujui salah satu klausul, harap untuk tidak memasang atau menggunakan perangkat lunak ini.</p>
 
-    <h2>2. Ruang Lingkup & Tujuan Pertahanan Siber</h2>
-    <p>Antivirus Ancaman dikembangkan menggunakan bahasa pemrograman Rust sebagai platform pertahanan siber kedaulatan nasional. Aplikasi ini disediakan secara eksklusif untuk tujuan pertahanan keamanan digital, pemantauan integritas berkas, serta pencegahan serangan malware, trojan, ransomware, dan eksploitasi tanpa izin.</p>
+    <h2 data-i18n="h2">2. Ruang Lingkup &amp; Tujuan Pertahanan Siber</h2>
+    <p data-i18n="p2">Antivirus Ancaman dikembangkan menggunakan bahasa pemrograman Rust sebagai platform pertahanan siber kedaulatan nasional. Aplikasi ini disediakan secara eksklusif untuk tujuan pertahanan keamanan digital, pemantauan integritas berkas, serta pencegahan serangan malware, trojan, ransomware, dan eksploitasi tanpa izin.</p>
 
-    <h2>3. Model Lisensi & Kedaulatan Data (Air-Gapped First)</h2>
-    <p>Aplikasi ini beroperasi dengan prinsip <strong>Air-Gapped First</strong> (dapat berjalan 100% mandiri tanpa ketergantungan koneksi internet):</p>
+    <h2 data-i18n="h3">3. Model Lisensi &amp; Kedaulatan Data (Air-Gapped First)</h2>
+    <p data-i18n="p3">Aplikasi ini beroperasi dengan prinsip <strong>Air-Gapped First</strong> (dapat berjalan 100% mandiri tanpa ketergantungan koneksi internet):</p>
     <ul>
-      <li><strong>Lisensi Community (Gratis):</strong> Diberikan hak pemakaian non-eksklusif untuk pemindaian berkas personal menggunakan mesin YARA-X dan Penjara Karantina (AES-256-GCM).</li>
-      <li><strong>Lisensi Pro & Enterprise:</strong> Diberikan hak proteksi kernel real-time (RASP 24/7), jadwal audit berkala, dan integrasi telemetri terpusat dengan token tanda tangan digital Ed25519 yang terikat ke Hardware Machine ID.</li>
+      <li data-i18n="l3a"><strong>Lisensi Community (Gratis):</strong> Diberikan hak pemakaian non-eksklusif untuk pemindaian berkas personal menggunakan mesin YARA-X dan Penjara Karantina (AES-256-GCM).</li>
+      <li data-i18n="l3b"><strong>Lisensi Pro &amp; Enterprise:</strong> Diberikan hak proteksi real-time 24/7, audit CBOM PQC lokal, jadwal audit berkala, dan integrasi telemetri terpusat dengan token tanda tangan digital Ed25519 yang terikat ke Hardware Machine ID.</li>
     </ul>
 
-    <h2>4. Langganan, Pembayaran & Aktivasi Lisensi</h2>
-    <p>Pengguna dapat berlangganan edisi Professional atau Enterprise melalui kanal resmi:</p>
+    <h2 data-i18n="h4">4. Langganan, Pembayaran &amp; Aktivasi Lisensi</h2>
+    <p data-i18n="p4">Pengguna dapat berlangganan edisi Professional atau Enterprise melalui kanal resmi:</p>
     <ul>
-      <li><strong>WhatsApp Resmi:</strong> <code>081260006666</code> (Layanan Pelanggan & Penerbitan Lisensi)</li>
-      <li><strong>Rekening Pembayaran Resmi:</strong> <strong>Allo Bank</strong> No. Rekening: <code>081260006666</code> a/n <strong>Abdul Rahman Rahmad</strong></li>
-      <li>Setelah pembayaran diverifikasi, token lisensi digital Ed25519 akan diterbitkan dan dikirimkan untuk aktivasi langsung di perangkat Anda.</li>
+      <li data-i18n="l4a"><strong>WhatsApp Resmi:</strong> <code>081260006666</code> (Layanan Pelanggan &amp; Penerbitan Lisensi)</li>
+      <li data-i18n="l4b"><strong>Rekening Pembayaran Resmi:</strong> <strong>Allo Bank</strong> No. Rekening: <code>081260006666</code> a/n <strong>Abdul Rahman Rahmad</strong></li>
+      <li data-i18n="l4c">Setelah pembayaran diverifikasi, token lisensi digital Ed25519 akan diterbitkan dan dikirimkan untuk aktivasi langsung di perangkat Anda.</li>
     </ul>
 
-    <h2>5. Batasan Penggunaan yang Dilarang</h2>
-    <p>Pengguna dilarang keras untuk:</p>
+    <h2 data-i18n="h5">5. Batasan Penggunaan yang Dilarang</h2>
+    <p data-i18n="p5">Pengguna dilarang keras untuk:</p>
     <ul>
-      <li>Melakukan rekayasa balik (reverse-engineering) terhadap mesin heuristik pertahanan untuk tujuan pembuatan senjata siber (malware).</li>
-      <li>Memodifikasi atau memanipulasi tanda tangan digital kriptografis lisensi Ed25519.</li>
-      <li>Menggunakan perangkat lunak dengan cara yang melanggar hukum keamanan siber atau peraturan perundang-undangan di Republik Indonesia.</li>
+      <li data-i18n="l5a">Melakukan rekayasa balik (reverse-engineering) terhadap mesin heuristik pertahanan untuk tujuan pembuatan senjata siber (malware).</li>
+      <li data-i18n="l5b">Memodifikasi atau memanipulasi tanda tangan digital kriptografis lisensi Ed25519.</li>
+      <li data-i18n="l5c">Menggunakan perangkat lunak dengan cara yang melanggar hukum keamanan siber atau peraturan perundang-undangan di Republik Indonesia.</li>
     </ul>
 
-    <h2>6. Penolakan Jaminan & Batasan Tanggung Jawab</h2>
-    <p>Meskipun Antivirus Ancaman dibangun dengan teknologi memori aman Rust serta mengadopsi standar internasional ISO 27001 dan BSSN CSF, tidak ada sistem keamanan di dunia yang dapat menjamin kekebalan mutlak 100% terhadap seluruh varian serangan zero-day baru yang belum pernah teridentifikasi. Perangkat lunak disediakan "AS IS" (sebagaimana adanya).</p>
+    <h2 data-i18n="h6">6. Penolakan Jaminan &amp; Batasan Tanggung Jawab</h2>
+    <p data-i18n="p6">Meskipun Antivirus Ancaman dibangun dengan teknologi memori aman Rust serta mengadopsi standar internasional ISO 27001 dan BSSN CSF, tidak ada sistem keamanan di dunia yang dapat menjamin kekebalan mutlak 100% terhadap seluruh varian serangan zero-day baru yang belum pernah teridentifikasi. Perangkat lunak disediakan "AS IS" (sebagaimana adanya).</p>
 
-    <h2>6. Hukum yang Mengatur</h2>
-    <p>Syarat dan Ketentuan ini diatur dan ditafsirkan berdasarkan hukum Negara Kesatuan Republik Indonesia.</p>
+    <h2 data-i18n="h7">7. Hukum yang Mengatur</h2>
+    <p data-i18n="p7">Syarat dan Ketentuan ini diatur dan ditafsirkan berdasarkan hukum Negara Kesatuan Republik Indonesia.</p>
 
-    <footer>
+    <footer data-i18n="footer">
       © 2026 Antivirus Ancaman Indonesia • Seluruh Hak Cipta Dilindungi Undang-Undang.
     </footer>
   </div>
+
+  <script>
+    const en = {
+      btn_back: "← Back to Home",
+      badge: "🇮🇩 INDONESIAN CYBER SOVEREIGNTY • BSSN CSF STANDARD",
+      title: "Terms & Conditions of Use",
+      updated: "Last Updated: December 2026 | Applies to Community, Pro, & Enterprise Editions",
+      h1: "1. Acceptance of Terms",
+      p1: 'By downloading, installing, or using Ancaman Antivirus ("Application"), you agree to be legally bound by all of these Terms and Conditions. If you do not agree with any clause, please do not install or use this software.',
+      h2: "2. Scope & Cyber Defense Purpose",
+      p2: "Ancaman Antivirus is built in Rust as a sovereign cyber defense platform. It is provided exclusively for digital security defense, file integrity monitoring, and preventing malware, trojan, ransomware, and unauthorized exploitation attacks.",
+      h3: "3. Licensing Model & Data Sovereignty (Air-Gapped First)",
+      p3: "This application operates under an <strong>Air-Gapped First</strong> principle (capable of running 100% independently without requiring internet connectivity):",
+      l3a: "<strong>Community License (Free):</strong> Grants non-exclusive usage rights for personal file scanning powered by YARA-X and the AES-256-GCM Quarantine Vault.",
+      l3b: "<strong>Pro & Enterprise Licenses:</strong> Grant 24/7 real-time protection, local PQC CBOM auditing, scheduled scans, and centralized telemetry integration bound to your Hardware Machine ID via Ed25519 cryptographic signature.",
+      h4: "4. Subscriptions, Payment & License Activation",
+      p4: "Users may subscribe to Professional or Enterprise editions via official channels:",
+      l4a: "<strong>Official WhatsApp:</strong> <code>081260006666</code> (Customer Support & License Issuance)",
+      l4b: "<strong>Official Payment Account:</strong> <strong>Allo Bank</strong> Account No: <code>081260006666</code> (Abdul Rahman Rahmad)",
+      l4c: "Once payment is verified, an Ed25519 signed digital license token will be issued for immediate activation on your device.",
+      h5: "5. Prohibited Uses",
+      p5: "Users are strictly prohibited from:",
+      l5a: "Reverse-engineering the defense heuristic engine for the purpose of creating cyber weapons (malware).",
+      l5b: "Modifying or tampering with Ed25519 cryptographic license signatures.",
+      l5c: "Using the software in any manner that violates cybersecurity laws or applicable regulations in the Republic of Indonesia.",
+      h6: "6. Disclaimer of Warranty & Limitation of Liability",
+      p6: 'Although Ancaman Antivirus is built with memory-safe Rust technology and aligns with ISO 27001 and BSSN CSF standards, no security system can guarantee 100% immunity against all newly emerging zero-day attacks. The software is provided "AS IS".',
+      h7: "7. Governing Law",
+      p7: "These Terms and Conditions are governed by and construed in accordance with the laws of the Republic of Indonesia.",
+      footer: "© 2026 Antivirus Ancaman Indonesia • All Rights Reserved."
+    };
+    const idCache = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { idCache[el.dataset.i18n] = el.innerHTML; });
+    function applyLang(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem('ancaman_lang', lang);
+      document.title = lang === 'en' ? 'Terms & Conditions — Ancaman Antivirus' : 'Syarat & Ketentuan — Antivirus Ancaman';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        el.innerHTML = lang === 'en' ? (en[k] || idCache[k]) : idCache[k];
+      });
+    }
+    let currentLang = localStorage.getItem('ancaman_lang') || 'id';
+    if (currentLang === 'en') applyLang('en');
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'id' ? 'en' : 'id';
+      applyLang(currentLang);
+    });
+  </script>
 </body>
 </html>
