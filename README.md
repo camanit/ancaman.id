@@ -37,4 +37,4 @@ Repositori distribusi resmi **Antivirus Ancaman (Indonesian Sovereign Cyber Defe
 * **Layanan Pelanggan & Lisensi Pro/Enterprise:** WhatsApp `+62 812-6000-6666`
 
 ---
-© 2026 Antivirus Ancaman Indonesia. Seluruh hak cipta dilindungi undang-undang.
+© 2026 Ancaman Antivirus — CTARTech Ecosystem. Seluruh hak cipta dilindungi undang-undang.
